@@ -6,6 +6,7 @@ import useDocumentTitle from "@/hooks/useDocumentTitle";
 import useDataHandler from "@/hooks/useDataHandler";
 import handleRequest from "@/utils/helpers/handle-request";
 import { Customer } from "@/types/customer";
+import { SalesChannel } from "@/types/orders";
 import paths from "@/utils/constants/paths";
 import { Button, NumberInput } from "@mantine/core";
 import ErrorAlert from "@/components/ui/error-alert";
@@ -37,6 +38,7 @@ export default function NewSalesOrder() {
 
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [warehouseId, setWarehouseId] = useState<string>(defatulWarehouseId);
+  const [salesChannel, setSalesChannel] = useState<SalesChannel | "">("");
   const [items, setItems] = useState<OrderItemInput[]>([emptyOrderItem]);
   const [shippingCost, setShippingCost] = useState<string | number>("");
 
@@ -51,7 +53,7 @@ export default function NewSalesOrder() {
     handleRequest(language, setLoading, setError, async () => {
       const filteredItems = items.filter((item) => item.variantData);
 
-      const validationError = validation({ customer, warehouse: warehouseId, items: filteredItems }, language);
+      const validationError = validation({ customer, warehouse: warehouseId, salesChannel, items: filteredItems }, language);
 
       if (validationError) {
         setError(validationError);
@@ -66,6 +68,7 @@ export default function NewSalesOrder() {
           isPrepaid: false,
           warehouse: warehouseId,
           customer: customer?._id,
+          salesChannel,
           items: filteredItems.map((item) => ({
             variant: item.variantData?._id,
             unitPrice: item.unitPrice,
@@ -121,6 +124,8 @@ export default function NewSalesOrder() {
         setCustomer={setCustomer}
         warehouseId={warehouseId}
         setWarehouseId={setWarehouseId}
+        salesChannel={salesChannel}
+        setSalesChannel={setSalesChannel}
       />
 
       <hr />

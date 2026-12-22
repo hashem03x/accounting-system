@@ -6,7 +6,23 @@ import { Address } from "./user";
 export type DiscountType = "percentage" | "fixed";
 export type ItemDiscount = { type: DiscountType; value: number };
 export type OrderSource = "cashier" | "website" | "shopify"; // For Sales Orders
-export type OrderStatus = "pending" | "delivered" | "canceled";
+export type OrderStatus = "pending" | "delivered" | "canceled" | "partiallyReturned" | "returned";
+
+// Business/marketing attribution - separate from OrderSource (the technical system of origin).
+// "unknown" is a system fallback for historical/unattributed orders, never user-selectable
+// (see salesChannelsArray in utils/constants/sales-channels.ts).
+export type SalesChannel =
+  | "tiktok"
+  | "instagram"
+  | "facebook"
+  | "website"
+  | "physicalStore"
+  | "whatsapp"
+  | "phoneCall"
+  | "referral"
+  | "walkInCustomer"
+  | "other"
+  | "unknown";
 
 // =============================================================
 
@@ -51,6 +67,7 @@ export type SalesOrder = {
   _id: string;
   code?: string; // Optional as old orders don't have a code
   orderSource: OrderSource;
+  salesChannel?: SalesChannel; // Optional as old orders predate this field
   isPrepaid: boolean;
   customer: Customer;
   warehouse: string;

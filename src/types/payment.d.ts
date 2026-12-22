@@ -25,7 +25,7 @@ export type PaymentCategory =
   | "transfer"
   | "finance-charges"
   | "currency-transfer";
-export type PaymentStatus = "unpaid" | "partial" | "paid" | "unknown";
+export type PaymentStatus = "unpaid" | "partial" | "paid" | "unknown" | "refunded" | "partiallyRefunded";
 
 export type Payment = {
   _id: string;

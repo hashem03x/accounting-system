@@ -5,6 +5,8 @@ import useHasPermission from "@/hooks/useHasPermission";
 import resources from "@/utils/constants/resources";
 import actions from "@/utils/constants/actions";
 import { Customer } from "@/types/customer";
+import { SalesChannel } from "@/types/orders";
+import { salesChannelsArray } from "@/utils/constants/sales-channels";
 import { Button, Select } from "@mantine/core";
 import { solidIcons } from "@/components/icons";
 import CustomerSearch from "@/components/global/customer-search";
@@ -15,11 +17,15 @@ export default function CustomerWarehouseSection({
   setCustomer,
   warehouseId,
   setWarehouseId,
+  salesChannel,
+  setSalesChannel,
 }: {
   customer: Customer | null;
   setCustomer: React.Dispatch<React.SetStateAction<Customer | null>>;
   warehouseId: string;
   setWarehouseId: React.Dispatch<React.SetStateAction<string>>;
+  salesChannel: SalesChannel | "";
+  setSalesChannel: React.Dispatch<React.SetStateAction<SalesChannel | "">>;
 }) {
   const { translate } = useLanguage();
 
@@ -69,6 +75,21 @@ export default function CustomerWarehouseSection({
         value={warehouseId}
         onChange={(value) => setWarehouseId(value || "")}
         data={warehouses.map((warehouse) => ({ value: warehouse._id, label: warehouse.name }))}
+        allowDeselect={false}
+        withAsterisk
+        flex={1}
+      />
+
+      {/* Sales Channel */}
+      <Select
+        label={translate("Sales Channel", "قناة البيع")}
+        placeholder={translate("Select Sales Channel", "اختر قناة البيع")}
+        value={salesChannel || null}
+        onChange={(value) => setSalesChannel((value as SalesChannel) || "")}
+        data={salesChannelsArray.map((channel) => ({
+          value: channel.value,
+          label: translate(channel.label.en, channel.label.ar),
+        }))}
         allowDeselect={false}
         withAsterisk
         flex={1}

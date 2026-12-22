@@ -10,8 +10,10 @@ import PrintReceipt from "./_components/print-receipt";
 import InfoItem from "@/components/ui/info-item";
 import OrderStatus from "@/components/global/order-status";
 import { isDeliveredOrder, isPendingOrder } from "@/utils/constants/order-statuses";
+import { getSalesChannelLabel } from "@/utils/constants/sales-channels";
 import { useDisclosure } from "@mantine/hooks";
 import DeliveryModal from "./_components/delivery-modal";
+import SalesChannelModal from "./_components/sales-channel-modal";
 
 export default function HeaderSection() {
   const { translate, language, translations } = useLanguage();
@@ -20,6 +22,7 @@ export default function HeaderSection() {
   const isThereShippingCost = order.shippingCost > 0;
 
   const [deliveryModalOpened, { open: openDeliveryModal, close: closeDeliveryModal }] = useDisclosure();
+  const [salesChannelModalOpened, { open: openSalesChannelModal, close: closeSalesChannelModal }] = useDisclosure();
 
   return (
     <header className="flex flex-wrap items-start justify-between gap-2">
@@ -27,6 +30,16 @@ export default function HeaderSection() {
         <h1>{translate("Overview", "نظرة عامة")}</h1>
         <InfoItem label={translate("Order ID", "رقم الطلب")} value={order._id} />
         <InfoItem label={translate("Payment Status", "حالة الدفع")} value={orderPaymentStatusElement} />
+        <div className="flex items-center gap-2">
+          <InfoItem
+            label={translate("Sales Channel", "قناة البيع")}
+            value={getSalesChannelLabel(order.salesChannel, language)}
+          />
+          <span className="text-gray-800">-</span>
+          <button className="text-sm font-medium text-blue-500 hover:underline" onClick={openSalesChannelModal}>
+            {translate("Edit", "تعديل")}
+          </button>
+        </div>
         <InfoItem
           label={translate("Order Amount", "سعر الطلب")}
           value={`${order.totalAmount.toFixed(2)} ${translations.currency}`}
@@ -117,6 +130,7 @@ export default function HeaderSection() {
       </div>
 
       <DeliveryModal opened={deliveryModalOpened} close={closeDeliveryModal} />
+      <SalesChannelModal opened={salesChannelModalOpened} close={closeSalesChannelModal} />
     </header>
   );
 }

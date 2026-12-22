@@ -1,7 +1,7 @@
 import { SalesOrder } from "@/types/orders";
 import { useLanguage } from "@/context/LanguageContext";
-import { getPaymentStatusLabel, isPaid, isUnpaid } from "@/utils/constants/payment-statuses";
-import { solidIcons } from "@/components/icons";
+import { getPaymentStatusLabel, isPaid, isUnpaid, isRefunded, isPartiallyRefunded } from "@/utils/constants/payment-statuses";
+import { solidIcons, outlineIcons } from "@/components/icons";
 
 export default function OrderPaymentStatus({ order }: { order: SalesOrder }) {
   const { language } = useLanguage();
@@ -14,6 +14,10 @@ export default function OrderPaymentStatus({ order }: { order: SalesOrder }) {
         <solidIcons.CheckCircle className="text-green-500" />
       ) : isUnpaid(paymentStatus) ? (
         <solidIcons.XmarkCircle className="text-red-500" />
+      ) : isRefunded(paymentStatus) ? (
+        <outlineIcons.ArrowDownCircle className="text-red-500" />
+      ) : isPartiallyRefunded(paymentStatus) ? (
+        <outlineIcons.ArrowDownCircle className="text-orange-500" />
       ) : (
         <solidIcons.Circle className="text-orange-500" />
       )}

@@ -23,6 +23,7 @@ import {
   isWebsiteOrder,
   orderSourcesArray,
 } from "@/utils/constants/order-sources";
+import { getSalesChannelLabel, allSalesChannelsArray } from "@/utils/constants/sales-channels";
 import { formatDate } from "@/utils/helpers/date-formaters";
 import { Badge, Button, Select, Table, TextInput, Tooltip } from "@mantine/core";
 import { solidIcons } from "@/components/icons";
@@ -53,6 +54,7 @@ export default function SalesOrders() {
   const [activePage, setActivePage] = useState(parseInt(searchParams.get("page") || "1"));
   const [paymentStatusFilter, setPaymentStatusFilter] = useState(searchParams.get("paymentStatus") || "");
   const [orderSourceFilter, setOrderSourceFilter] = useState(searchParams.get("orderSource") || "");
+  const [salesChannelFilter, setSalesChannelFilter] = useState(searchParams.get("salesChannel") || "");
   const [isCodOrderFilter, setIsCodOrderFilter] = useState(searchParams.get("isCodOrder") || "");
   const [fromDateFilter, setFromDateFilter] = useState(searchParams.get("createdAt[gte]") || "");
   const [toDateFilter, setToDateFilter] = useState(searchParams.get("createdAt[lte]") || "");
@@ -61,6 +63,7 @@ export default function SalesOrders() {
   const isAnyFilterActive =
     !!paymentStatusFilter ||
     !!orderSourceFilter ||
+    !!salesChannelFilter ||
     !!isCodOrderFilter ||
     !!fromDateFilter ||
     !!toDateFilter ||
@@ -69,6 +72,7 @@ export default function SalesOrders() {
   function clearAllFilters() {
     setPaymentStatusFilter("");
     setOrderSourceFilter("");
+    setSalesChannelFilter("");
     setIsCodOrderFilter("");
     setFromDateFilter("");
     setToDateFilter("");
@@ -80,6 +84,7 @@ export default function SalesOrders() {
     page: activePage.toString(),
     ...(paymentStatusFilter ? { paymentStatus: paymentStatusFilter } : {}),
     ...(orderSourceFilter ? { orderSource: orderSourceFilter } : {}),
+    ...(salesChannelFilter ? { salesChannel: salesChannelFilter } : {}),
     ...(isCodOrderFilter ? { isCodOrder: isCodOrderFilter } : {}),
     ...(fromDateFilter ? { "createdAt[gte]": fromDateFilter } : {}),
     ...(toDateFilter ? { "createdAt[lte]": toDateFilter } : {}),
@@ -90,6 +95,7 @@ export default function SalesOrders() {
   const { filtersChanged, updatePreviousFilters } = useHandlePreviousFilters({
     paymentStatusFilter,
     orderSourceFilter,
+    salesChannelFilter,
     isCodOrderFilter,
     fromDateFilter,
     toDateFilter,
@@ -140,6 +146,7 @@ export default function SalesOrders() {
     const newFilters = {
       paymentStatusFilter,
       orderSourceFilter,
+      salesChannelFilter,
       isCodOrderFilter,
       fromDateFilter,
       toDateFilter,
@@ -165,6 +172,7 @@ export default function SalesOrders() {
     activePage,
     paymentStatusFilter,
     orderSourceFilter,
+    salesChannelFilter,
     isCodOrderFilter,
     fromDateFilter,
     toDateFilter,
@@ -273,6 +281,23 @@ export default function SalesOrders() {
           <Select
             flex={1}
             radius="md"
+            value={salesChannelFilter}
+            onChange={(value) => setSalesChannelFilter(value as string)}
+            label={translate("Sales Channel", "قناة البيع")}
+            placeholder={translate("Sales channel", "قناة البيع")}
+            allowDeselect={false}
+            data={[
+              { value: "", label: translate("All channels", "كل القنوات") },
+              ...allSalesChannelsArray.map((channel) => ({
+                value: channel.value,
+                label: translate(channel.label.en, channel.label.ar),
+              })),
+            ]}
+          />
+
+          <Select
+            flex={1}
+            radius="md"
             value={isCodOrderFilter}
             onChange={(value) => setIsCodOrderFilter(value as string)}
             label={translate("COD", "الدفع عند الاستلام")}
@@ -333,6 +358,7 @@ export default function SalesOrders() {
                   <Table.Tr>
                     <Table.Th>{translate("Order ID", "الرقم المرجعي")}</Table.Th>
                     <Table.Th>{translate("Warehouse", "الفرع")}</Table.Th>
+                    <Table.Th>{translate("Sales Channel", "قناة البيع")}</Table.Th>
                     <Table.Th>{translate("Customer", "العميل")}</Table.Th>
                     <Table.Th>{translate("Payment Status", "حالة الدفع")}</Table.Th>
                     <Table.Th>{translate("Total Amount", "المبلغ الإجمالي")}</Table.Th>
@@ -405,6 +431,7 @@ export default function SalesOrders() {
                             )}
                           </div>
                         </Table.Td>
+                        <Table.Td>{getSalesChannelLabel(salesOrder.salesChannel, language)}</Table.Td>
                         <Table.Td>{salesOrder.customer.name}</Table.Td>
                         <Table.Td>{getPaymentStatusLabel(salesOrder.paymentStatus, language)}</Table.Td>
                         <Table.Td className="font-semibold text-gray-800">{salesOrder.totalAmount.toFixed(2)}</Table.Td>

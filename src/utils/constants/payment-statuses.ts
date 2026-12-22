@@ -32,6 +32,20 @@ const paymentStatuses: LocalizedEntity<PaymentStatus> = {
       ar: "N/A",
     },
   },
+  refunded: {
+    value: "refunded",
+    label: {
+      en: "Refunded",
+      ar: "تم الاسترداد",
+    },
+  },
+  partiallyRefunded: {
+    value: "partiallyRefunded",
+    label: {
+      en: "Partially Refunded",
+      ar: "مسترد جزئياً",
+    },
+  },
 };
 
 export default paymentStatuses;
@@ -66,4 +80,12 @@ export function isPartiallyPaid(status: PaymentStatus) {
 
 export function isUnpaid(status: PaymentStatus) {
   return status === paymentStatuses.unpaid.value;
+}
+
+export function isRefunded(status: PaymentStatus) {
+  return status === paymentStatuses.refunded.value;
+}
+
+export function isPartiallyRefunded(status: PaymentStatus) {
+  return status === paymentStatuses.partiallyRefunded.value;
 }

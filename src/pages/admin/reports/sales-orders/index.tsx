@@ -9,10 +9,11 @@ import handleRequest from "@/utils/helpers/handle-request";
 import { matchesSearchTerm } from "@/utils/helpers/local-search";
 import paths from "@/utils/constants/paths";
 import { SortOrder } from "@/types/global";
-import { OrderSource, SalesOrder } from "@/types/orders";
+import { OrderSource, SalesChannel, SalesOrder } from "@/types/orders";
 import { PaymentStatus } from "@/types/payment";
 import { sortOrdersArray } from "@/utils/constants/sort-order";
 import { getOrderSourceLabel, isCashierOrder, orderSourcesArray } from "@/utils/constants/order-sources";
+import { getSalesChannelLabel, allSalesChannelsArray } from "@/utils/constants/sales-channels";
 import { getPaymentStatusLabel, paymentStatusesArray } from "@/utils/constants/payment-statuses";
 import { formatDateAndTime } from "@/utils/helpers/date-formaters";
 import { solidIcons } from "@/components/icons";
@@ -27,6 +28,7 @@ const URL = "reports/sales-orders";
 const FILENAME = "sales-orders-report.xlsx";
 type ReportData = SalesOrder[];
 type SourceOption = OrderSource | "";
+type SalesChannelOption = SalesChannel | "";
 type PaymentStatusOption = PaymentStatus | "";
 type SortByOption = "totalAmount" | "paidAmount" | "remainingAmount" | "createdAt";
 type SortOrderOption = SortOrder;
@@ -49,6 +51,7 @@ export default function SalesOrdersReport() {
   const startDate = startDateParam ? new Date(startDateParam) : null;
   const endDate = endDateParam ? new Date(endDateParam) : null;
   const orderSource = (searchParams.get("orderSource") || "") as SourceOption;
+  const salesChannel = (searchParams.get("salesChannel") || "") as SalesChannelOption;
   const warehouse = searchParams.get("warehouse") || "";
   const paymentStatus = (searchParams.get("paymentStatus") || "") as PaymentStatusOption;
   const sortBy = (searchParams.get("sortBy") || "createdAt") as SortByOption;
@@ -63,6 +66,7 @@ export default function SalesOrdersReport() {
   const setStartDate = (startDate: string) => updateFilter("startDate", startDate);
   const setEndDate = (endDate: string) => updateFilter("endDate", endDate);
   const setOrderSource = (orderSource: SourceOption) => updateFilter("orderSource", orderSource);
+  const setSalesChannel = (salesChannel: SalesChannelOption) => updateFilter("salesChannel", salesChannel);
   const setWarehouse = (warehouse: string) => updateFilter("warehouse", warehouse);
   const setPaymentStatus = (paymentStatus: PaymentStatusOption) => updateFilter("paymentStatus", paymentStatus);
   const setSortBy = (sortBy: SortByOption) => updateFilter("sortBy", sortBy);
@@ -95,7 +99,7 @@ export default function SalesOrdersReport() {
     );
   }, [data, search]);
 
-  const hasActiveFilters = Boolean(search || startDate || endDate || orderSource || warehouse || paymentStatus);
+  const hasActiveFilters = Boolean(search || startDate || endDate || orderSource || salesChannel || warehouse || paymentStatus);
   const clearFilters = () => {
     setSearch("");
     setSearchParams(new URLSearchParams());
@@ -199,7 +203,7 @@ export default function SalesOrdersReport() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 lg:grid-cols-6">
           {/* Source */}
           <Select
             clearable
@@ -210,6 +214,19 @@ export default function SalesOrdersReport() {
             data={orderSourcesArray.map((source) => ({
               value: source.value,
               label: translate(source.label.en, source.label.ar),
+            }))}
+          />
+
+          {/* Sales Channel */}
+          <Select
+            clearable
+            label={translate("Sales Channel", "قناة البيع")}
+            placeholder={translate("Select Sales Channel", "اختر قناة البيع")}
+            value={salesChannel}
+            onChange={(value) => setSalesChannel((value || "") as SalesChannelOption)}
+            data={allSalesChannelsArray.map((channel) => ({
+              value: channel.value,
+              label: translate(channel.label.en, channel.label.ar),
             }))}
           />
 
@@ -291,6 +308,7 @@ export default function SalesOrdersReport() {
                 <Table.Tr>
                   <Table.Th>{translate("Order ID", "الرقم المرجعي")}</Table.Th>
                   <Table.Th>{translate("Source", "المصدر")}</Table.Th>
+                  <Table.Th>{translate("Sales Channel", "قناة البيع")}</Table.Th>
                   <Table.Th>{translate("Warehouse", "الفرع")}</Table.Th>
                   <Table.Th>{translate("Customer", "العميل")}</Table.Th>
                   <Table.Th>{translate("Payment Status", "حالة الدفع")}</Table.Th>
@@ -305,6 +323,7 @@ export default function SalesOrdersReport() {
                   <Table.Tr key={order._id} className="text-gray-600">
                     <Table.Td className="font-semibold text-gray-800">{order._id}</Table.Td>
                     <Table.Td>{getOrderSourceLabel(order.orderSource, language)}</Table.Td>
+                    <Table.Td>{getSalesChannelLabel(order.salesChannel, language)}</Table.Td>
                     <Table.Td>{isCashierOrder(order.orderSource) ? getWarehouseNameById(order.warehouse) : ""}</Table.Td>
                     <Table.Td>{order.customer.name}</Table.Td>
                     <Table.Td>{getPaymentStatusLabel(order.paymentStatus, language)}</Table.Td>
@@ -323,6 +342,7 @@ export default function SalesOrdersReport() {
 
                 {/* Total Row */}
                 <Table.Tr className="font-semibold text-gray-800" style={{ backgroundColor: "#f3f4f6 " }}>
+                  <Table.Td />
                   <Table.Td />
                   <Table.Td />
                   <Table.Td />

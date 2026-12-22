@@ -25,6 +25,20 @@ const orderStatuses: LocalizedEntity<OrderStatus> = {
       ar: "تم الإلغاء",
     },
   },
+  partiallyReturned: {
+    value: "partiallyReturned",
+    label: {
+      en: "Partially Returned",
+      ar: "مرتجع جزئياً",
+    },
+  },
+  returned: {
+    value: "returned",
+    label: {
+      en: "Returned",
+      ar: "تم الإرجاع",
+    },
+  },
 };
 
 export default orderStatuses;
@@ -47,4 +61,12 @@ export function isDeliveredOrder(status: OrderStatus) {
 
 export function isCanceledOrder(status: OrderStatus) {
   return status === orderStatuses.canceled.value;
+}
+
+export function isPartiallyReturnedOrder(status: OrderStatus) {
+  return status === orderStatuses.partiallyReturned.value;
+}
+
+export function isReturnedOrder(status: OrderStatus) {
+  return status === orderStatuses.returned.value;
 }
