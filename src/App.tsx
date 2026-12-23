@@ -89,6 +89,11 @@ import AP_Transaction from "@/pages/admin/transactions/[id]";
 import AP_Users from "@/pages/admin/users";
 import AP_User from "@/pages/admin/users/[id]";
 import ReturnsReport from "@/pages/admin/reports/returns";
+import AP_OrderCancellationReport from "@/pages/admin/reports/order-cancellations";
+import AP_SalesChannelReport from "@/pages/admin/reports/sales-channel";
+import AP_SalesLineItemsReport from "@/pages/admin/reports/sales-line-items";
+import AP_PurchaseOrderLineItemsReport from "@/pages/admin/reports/purchase-order-line-items";
+import AP_StockMovementLedgerReport from "@/pages/admin/reports/stock-movement-ledger";
 import IncomeStatementReport from "@/pages/admin/reports/income-statement";
 import AP_FixedAssets from "@/pages/admin/fixed-assets";
 import AP_FixedAssetsReport from "@/pages/admin/reports/fixed-assets";
@@ -365,6 +370,11 @@ export default function App() {
                     <Route path={`${paths.reports}/${paths.profitByCustomer}`} element={<AP_ProfitByCustomerReport />} />
                     <Route path={`${paths.reports}/${paths.profitByProduct}`} element={<AP_ProfitByProductReport />} />
                     <Route path={`${paths.reports}/${paths.returns}`} element={<ReturnsReport />} />
+                    <Route path={`${paths.reports}/${paths.orderCancellations}`} element={<AP_OrderCancellationReport />} />
+                    <Route path={`${paths.reports}/${paths.salesChannelReport}`} element={<AP_SalesChannelReport />} />
+                    <Route path={`${paths.reports}/${paths.salesLineItems}`} element={<AP_SalesLineItemsReport />} />
+                    <Route path={`${paths.reports}/${paths.purchaseOrderLineItems}`} element={<AP_PurchaseOrderLineItemsReport />} />
+                    <Route path={`${paths.reports}/${paths.stockMovementLedger}`} element={<AP_StockMovementLedgerReport />} />
                     <Route path={`${paths.reports}/${paths.fixedAssets}`} element={<AP_FixedAssetsReport />} />
                     <Route path={`${paths.reports}/${paths.balanceSheet}`} element={<AP_BalanceSheetReport />} />
                     <Route path={`${paths.reports}/${paths.incomeStatement}`} element={<IncomeStatementReport />} />

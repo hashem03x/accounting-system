@@ -4,7 +4,7 @@ import useWarehouseHelpers from "@/hooks/useWarehouseHelpers";
 import useDataHandler from "@/hooks/useDataHandler";
 import { PaymentMethod } from "@/types/payment";
 import handleRequest from "@/utils/helpers/handle-request";
-import { Alert, Button, Select } from "@mantine/core";
+import { Alert, Button, Select, Textarea } from "@mantine/core";
 import ErrorAlert from "@/components/ui/error-alert";
 import Modal from "@/components/ui/modal";
 import { useOrder } from "../../../../../../context";
@@ -21,6 +21,7 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
   const { updateWarehouseBalanceById } = useWarehouseHelpers();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const [reason, setReason] = useState("");
 
   const { privateRequest, loading, setLoading, error, setError } = useDataHandler({ initialData: null });
 
@@ -28,7 +29,7 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
     e.preventDefault();
 
     handleRequest(language, setLoading, setError, async () => {
-      await privateRequest({ language, method: "PUT", url: `sale-orders/online/${order._id}/cancel` });
+      await privateRequest({ language, method: "PUT", url: `sale-orders/online/${order._id}/cancel`, data: { reason } });
       const response = await privateRequest({
         language,
         method: "POST",
@@ -57,6 +58,7 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
     setTimeout(() => {
       setError("");
       setPaymentMethod(null);
+      setReason("");
     }, 250);
   }
 
@@ -84,6 +86,16 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
           />
         </div>
 
+        <Textarea
+          value={reason}
+          onChange={(e) => setReason(e.currentTarget.value)}
+          label={translate("Cancellation Reason", "سبب الإلغاء")}
+          placeholder={translate("Why is this order being cancelled?", "لماذا يتم إلغاء هذا الطلب؟")}
+          withAsterisk
+          autosize
+          minRows={2}
+        />
+
         {loading && (
           <Alert radius="md" icon={<solidIcons.Spinner className="animate-spin" />} color="blue">
             {translate(
@@ -97,7 +109,7 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
           <Button onClick={handleClose} variant="light" color="dark" fullWidth>
             {translations.cancel}
           </Button>
-          <Button type="submit" color="dark" disabled={!paymentMethod || loading} fullWidth>
+          <Button type="submit" color="dark" disabled={!paymentMethod || !reason.trim() || loading} fullWidth>
             {title}
           </Button>
         </div>

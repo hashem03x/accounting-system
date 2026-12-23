@@ -52,6 +52,11 @@ const paths = {
   balanceSheet: "balance-sheet",
   variantTransactions: "variants/transactions",
   shopifySync: "shopify-sync",
+  orderCancellations: "order-cancellations",
+  salesChannelReport: "sales-channel",
+  salesLineItems: "sales-line-items",
+  purchaseOrderLineItems: "purchase-order-line-items",
+  stockMovementLedger: "stock-movement-ledger",
 };
 
 export default paths;

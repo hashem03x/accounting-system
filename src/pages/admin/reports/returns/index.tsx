@@ -19,6 +19,9 @@ const FILENAME = "returns-report.xlsx";
 
 interface ReturnData {
   returnId: string;
+  originalOrderId: string;
+  salesChannel: string;
+  returnStatus: string;
   customerName: string;
   customerPhone: string;
   warehouse: string;
@@ -30,6 +33,8 @@ interface ReturnData {
   size: string;
   returnedQuantity: number;
   returnedAmount: number;
+  restocked: boolean;
+  returnReason: string;
   createdBy: string;
   createdAt: string;
 }
@@ -87,6 +92,9 @@ export default function ReturnsReport() {
   const filteredRows = useMemo(() => {
     return data.data.filter((item) =>
       matchesSearchTerm(search, [
+        item.originalOrderId,
+        item.salesChannel,
+        item.returnStatus,
         item.customerName,
         item.customerPhone,
         item.warehouse,
@@ -96,6 +104,7 @@ export default function ReturnsReport() {
         item.variantCode,
         item.color,
         item.size,
+        item.returnReason,
         item.createdBy,
       ]),
     );
@@ -248,6 +257,9 @@ export default function ReturnsReport() {
             <Table className="text-nowrap" verticalSpacing="xs" withColumnBorders>
               <Table.Thead className="bg-gray-100 text-gray-800">
                 <Table.Tr>
+                  <Table.Th>{translate("Original Order ID", "رقم الطلب الأصلي")}</Table.Th>
+                  <Table.Th>{translate("Sales Channel", "قناة البيع")}</Table.Th>
+                  <Table.Th>{translate("Return Status", "حالة الإرجاع")}</Table.Th>
                   <Table.Th>{translate("Customer Name", "اسم العميل")}</Table.Th>
                   <Table.Th>{translate("Customer Phone", "رقم الهاتف")}</Table.Th>
                   <Table.Th>{translate("Warehouse", "المستودع")}</Table.Th>
@@ -259,6 +271,8 @@ export default function ReturnsReport() {
                   <Table.Th>{translate("Size", "المقاس")}</Table.Th>
                   <Table.Th style={{ textAlign: "right" }}>{translate("Returned Quantity", "الكمية المرتجعة")}</Table.Th>
                   <Table.Th style={{ textAlign: "right" }}>{translate("Returned Amount", "المبلغ المرتجع")}</Table.Th>
+                  <Table.Th>{translate("Restocked", "تمت إعادته للمخزون")}</Table.Th>
+                  <Table.Th>{translate("Return Reason", "سبب الإرجاع")}</Table.Th>
                   <Table.Th>{translate("Created By", "تم بواسطة")}</Table.Th>
                   <Table.Th>{translate("Created At", "تاريخ الإنشاء")}</Table.Th>
                 </Table.Tr>
@@ -266,6 +280,9 @@ export default function ReturnsReport() {
               <Table.Tbody>
                 {filteredRows.map((item: ReturnData) => (
                   <Table.Tr key={item.returnId} className="text-gray-600">
+                    <Table.Td className="font-semibold text-gray-800">{item.originalOrderId}</Table.Td>
+                    <Table.Td>{item.salesChannel}</Table.Td>
+                    <Table.Td>{item.returnStatus}</Table.Td>
                     <Table.Td className="font-semibold text-gray-800">{item.customerName}</Table.Td>
                     <Table.Td>{item.customerPhone}</Table.Td>
                     <Table.Td>{item.warehouse}</Table.Td>
@@ -277,6 +294,8 @@ export default function ReturnsReport() {
                     <Table.Td>{item.size}</Table.Td>
                     <Table.Td style={{ textAlign: "right" }}>{item.returnedQuantity}</Table.Td>
                     <Table.Td style={{ textAlign: "right" }}>{item.returnedAmount.toFixed(2)}</Table.Td>
+                    <Table.Td>{item.restocked ? translate("Yes", "نعم") : translate("No", "لا")}</Table.Td>
+                    <Table.Td>{item.returnReason}</Table.Td>
                     <Table.Td>{item.createdBy}</Table.Td>
                     <Table.Td>{formatDate(item.createdAt, language)}</Table.Td>
                   </Table.Tr>
@@ -284,14 +303,14 @@ export default function ReturnsReport() {
 
                 {/* Total Row */}
                 <Table.Tr className="font-semibold text-gray-800" style={{ backgroundColor: "#f3f4f6" }}>
-                  <Table.Td colSpan={9}>{translate("Total", "المجموع")}</Table.Td>
+                  <Table.Td colSpan={12}>{translate("Total", "المجموع")}</Table.Td>
                   <Table.Td style={{ textAlign: "right" }}>
                     {filteredRows.reduce((sum, item) => sum + item.returnedQuantity, 0)}
                   </Table.Td>
                   <Table.Td style={{ textAlign: "right" }}>
                     {filteredRows.reduce((sum, item) => sum + item.returnedAmount, 0).toFixed(2)}
                   </Table.Td>
-                  <Table.Td colSpan={2}></Table.Td>
+                  <Table.Td colSpan={3}></Table.Td>
                 </Table.Tr>
               </Table.Tbody>
             </Table>

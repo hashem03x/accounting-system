@@ -9,7 +9,7 @@ import PrintInvoice from "./_components/print-invoice";
 import PrintReceipt from "./_components/print-receipt";
 import InfoItem from "@/components/ui/info-item";
 import OrderStatus from "@/components/global/order-status";
-import { isDeliveredOrder, isPendingOrder } from "@/utils/constants/order-statuses";
+import { isDeliveredOrder, isPendingOrder, isCanceledOrder } from "@/utils/constants/order-statuses";
 import { getSalesChannelLabel } from "@/utils/constants/sales-channels";
 import { useDisclosure } from "@mantine/hooks";
 import DeliveryModal from "./_components/delivery-modal";
@@ -78,23 +78,43 @@ export default function HeaderSection() {
               label={translate("Total Amount", "المبلغ الإجمالي")}
               value={`${order.totalAmountPlusShipping.toFixed(2)} ${translations.currency}`}
             />
-            <div className="flex items-center gap-2">
-              <InfoItem label={translate("Order Status", "حالة الطلب")} value={<OrderStatus order={order} />} />
-              {isPendingOrder(order.orderStatus) && (
-                <>
-                  <span className="text-gray-800">-</span>
-                  <button className="text-sm font-medium text-blue-500 hover:underline" onClick={openDeliveryModal}>
-                    {translate("Mark as Delivered?", "تأكيد التوصيل؟")}
-                  </button>
-                </>
-              )}
-            </div>
-            {order.deliveryDate && isDeliveredOrder(order.orderStatus) && (
+          </>
+        )}
+        {/* Order Status is independent of shipping cost (a cashier/pickup order with no shipping
+            can still be cancelled/returned) - previously nested under isThereShippingCost, which
+            meant status (and the cancellation info below) never rendered for those orders. */}
+        <div className="flex items-center gap-2">
+          <InfoItem label={translate("Order Status", "حالة الطلب")} value={<OrderStatus order={order} />} />
+          {isPendingOrder(order.orderStatus) && (
+            <>
+              <span className="text-gray-800">-</span>
+              <button className="text-sm font-medium text-blue-500 hover:underline" onClick={openDeliveryModal}>
+                {translate("Mark as Delivered?", "تأكيد التوصيل؟")}
+              </button>
+            </>
+          )}
+        </div>
+        {order.deliveryDate && isDeliveredOrder(order.orderStatus) && (
+          <InfoItem
+            label={translate("Delivery Date", "تاريخ التوصيل")}
+            value={formatDateAndTime(order.deliveryDate, language)}
+          />
+        )}
+        {isCanceledOrder(order.orderStatus) && (
+          <>
+            {order.cancellationReason && (
+              <InfoItem label={translate("Cancellation Reason", "سبب الإلغاء")} value={order.cancellationReason} />
+            )}
+            {order.cancelledAt && (
               <InfoItem
-                label={translate("Delivery Date", "تاريخ التوصيل")}
-                value={formatDateAndTime(order.deliveryDate, language)}
+                label={translate("Cancelled At", "تم الإلغاء في")}
+                value={formatDateAndTime(order.cancelledAt, language)}
               />
             )}
+            <InfoItem
+              label={translate("Cancelled By", "تم الإلغاء بواسطة")}
+              value={order.cancelledBy?.name || translate("Shopify", "شوبيفاي")}
+            />
           </>
         )}
         <InfoItem

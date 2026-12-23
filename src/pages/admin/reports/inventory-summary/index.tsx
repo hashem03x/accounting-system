@@ -47,6 +47,9 @@ interface InventoryItem {
   stockLevel: number;
   value: number;
   createdAt: string;
+  lastSaleDate: string | null;
+  firstPurchaseDate: string | null;
+  lastPurchaseDate: string | null;
   variants: Array<{
     _id: string;
     stockQuantity: number;
@@ -54,8 +57,17 @@ interface InventoryItem {
     color: string;
     size: string;
     variantCode?: string;
+    lastSaleDate?: string | null;
+    firstPurchaseDate?: string | null;
+    lastPurchaseDate?: string | null;
   }>;
 }
+
+const formatDateOrDash = (date: string | null | undefined, language: string) => {
+  if (!date) return "-";
+  const locale = language === "en" ? enGB : ar;
+  return format(new Date(date), "dd MMM yyyy", { locale });
+};
 
 interface ReportData {
   status: string;
@@ -480,6 +492,9 @@ export default function InventorySummaryReport() {
                   <Table.Th>{translate("Stock Status", "حالة المخزون")}</Table.Th>
                   <Table.Th>{translate("Stock Level", "مستوى المخزون")}</Table.Th>
                   <Table.Th>{translate("Value", "القيمة")}</Table.Th>
+                  <Table.Th>{translate("Last Sale Date", "تاريخ آخر بيع")}</Table.Th>
+                  <Table.Th>{translate("First Purchase Date", "تاريخ أول شراء")}</Table.Th>
+                  <Table.Th>{translate("Last Purchase Date", "تاريخ آخر شراء")}</Table.Th>
                   <Table.Th>{translate("Created At", "تاريخ الإنشاء")}</Table.Th>
                 </Table.Tr>
               </Table.Thead>
@@ -509,6 +524,9 @@ export default function InventorySummaryReport() {
                         <Table.Td className="font-semibold text-gray-800">
                           {item.value?.toFixed(2) || "0.00"} {translations.currency}
                         </Table.Td>
+                        <Table.Td>{formatDateOrDash(item.lastSaleDate, language)}</Table.Td>
+                        <Table.Td>{formatDateOrDash(item.firstPurchaseDate, language)}</Table.Td>
+                        <Table.Td>{formatDateOrDash(item.lastPurchaseDate, language)}</Table.Td>
                         <Table.Td>{formatDate(item.createdAt, language)}</Table.Td>
                       </Table.Tr>
                     );
@@ -539,6 +557,9 @@ export default function InventorySummaryReport() {
                       <Table.Td className="font-semibold text-gray-800">
                         {((variant.stockQuantity || 0) * item.cost).toFixed(2) || "0.00"} {translations.currency}
                       </Table.Td>
+                      <Table.Td>{formatDateOrDash(variant.lastSaleDate, language)}</Table.Td>
+                      <Table.Td>{formatDateOrDash(variant.firstPurchaseDate, language)}</Table.Td>
+                      <Table.Td>{formatDateOrDash(variant.lastPurchaseDate, language)}</Table.Td>
                       <Table.Td>{formatDate(item.createdAt, language)}</Table.Td>
                     </Table.Tr>
                   ));
@@ -551,6 +572,7 @@ export default function InventorySummaryReport() {
                   <Table.Td>
                     {filteredSummary.totalValue} {translations.currency}
                   </Table.Td>
+                  <Table.Td colSpan={3} />
                   <Table.Td />
                 </Table.Tr>
               </Table.Tbody>

@@ -9,6 +9,7 @@ import handleRequest from "@/utils/helpers/handle-request";
 import { matchesSearchTerm } from "@/utils/helpers/local-search";
 import paths from "@/utils/constants/paths";
 import { SortOrder } from "@/types/global";
+import { Language } from "@/types/language";
 import { Product, Season, Color } from "@/types/product";
 import { sortOrdersArray } from "@/utils/constants/sort-order";
 import { getSeasonLabel, seasonsArray } from "@/utils/constants/seasons";
@@ -50,7 +51,12 @@ interface ProductReport extends Product {
     en: string;
     ar: string;
   };
+  lastSaleDate: string | null;
+  firstPurchaseDate: string | null;
+  lastPurchaseDate: string | null;
 }
+
+const formatDateOrDash = (date: string | null | undefined, language: Language) => (date ? formatDate(date, language) : "-");
 
 type ReportData = ProductReport[];
 
@@ -347,6 +353,9 @@ export default function ProductsReport() {
                   <Table.Th>{translate("Available", "متوفر")}</Table.Th>
                   <Table.Th>{translate("Total Amount", "المجموع الكلي")}</Table.Th>
                   <Table.Th>{translate("Sold", "المباع")}</Table.Th>
+                  <Table.Th>{translate("Last Sale Date", "تاريخ آخر بيع")}</Table.Th>
+                  <Table.Th>{translate("First Purchase Date", "تاريخ أول شراء")}</Table.Th>
+                  <Table.Th>{translate("Last Purchase Date", "تاريخ آخر شراء")}</Table.Th>
                   <Table.Th>{translate("Season", "الموسم")}</Table.Th>
                   <Table.Th>{translate("Main Category", "الفئة الرئيسية")}</Table.Th>
                   <Table.Th>{translate("Subcategory", "الفئة الفرعية")}</Table.Th>
@@ -375,6 +384,9 @@ export default function ProductsReport() {
                         {(product.cost * product.totalStock).toFixed(2)} {translations.currency}
                       </Table.Td>
                       <Table.Td>{product.totalSold}</Table.Td>
+                      <Table.Td>{formatDateOrDash(product.lastSaleDate, language)}</Table.Td>
+                      <Table.Td>{formatDateOrDash(product.firstPurchaseDate, language)}</Table.Td>
+                      <Table.Td>{formatDateOrDash(product.lastPurchaseDate, language)}</Table.Td>
                       <Table.Td>{getSeasonLabel(product.season, language)}</Table.Td>
                       <Table.Td>{product.categoryName.en}</Table.Td>
                       <Table.Td>{product.subcategoryName.en}</Table.Td>
@@ -422,6 +434,9 @@ export default function ProductsReport() {
                   <Table.Td className="font-semibold">
                     {filteredData.reduce((acc: number, product: ProductReport) => acc + product.totalSold, 0)}
                   </Table.Td>
+                  <Table.Td />
+                  <Table.Td />
+                  <Table.Td />
                   <Table.Td />
                   <Table.Td />
                   <Table.Td />

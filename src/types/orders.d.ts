@@ -91,6 +91,12 @@ export type SalesOrder = {
   isCodOrderConfirmed: boolean;
   needCardReader: boolean;
 
+  // Populated only when orderStatus === "canceled". cancelledBy is absent for
+  // externally-triggered (Shopify) cancellations - nobody internal performed the action.
+  cancellationReason?: string;
+  cancelledAt?: string;
+  cancelledBy?: { _id: string; name: string };
+
   // For Website Orders
   shippingAddress?: Address;
   couponDiscount: number; // Persentage

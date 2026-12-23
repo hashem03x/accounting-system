@@ -64,6 +64,14 @@ export default function Reports() {
           `${paths.returns}?sortBy=createdAt&sortOrder=desc`,
           translate("Returns Report", "تقرير المرتجعات"),
         )}
+        {renderReportLink(paths.orderCancellations, translate("Order Cancellation Report", "تقرير إلغاء الطلبات"))}
+        {renderReportLink(paths.salesChannelReport, translate("Sales by Channel Report", "تقرير المبيعات حسب القناة"))}
+        {renderReportLink(paths.salesLineItems, translate("Sales Line Items Report", "تقرير تفاصيل المبيعات"))}
+        {renderReportLink(
+          paths.purchaseOrderLineItems,
+          translate("Purchase Order Line Items Report", "تقرير تفاصيل طلبات الشراء"),
+        )}
+        {renderReportLink(paths.stockMovementLedger, translate("Stock Movement Ledger", "سجل حركة المخزون"))}
         {renderReportLink(
           `${paths.fixedAssets}?sortBy=createdAt&sortOrder=desc`,
           translate("Fixed Assets Report", "تقرير الأصول الثابتة"),
