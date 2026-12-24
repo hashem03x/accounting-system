@@ -22,7 +22,8 @@ export type SalesChannel =
   | "referral"
   | "walkInCustomer"
   | "other"
-  | "unknown";
+  | "unknown"
+  | "shopifyOrders";
 
 // =============================================================
 

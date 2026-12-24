@@ -28,10 +28,16 @@ interface MovementRow {
   product: string;
   warehouse: string;
   quantityChange: number;
+  quantityIn: number;
+  quantityOut: number;
   movementType: MovementType;
   referenceId: string;
+  sourceDocument: string;
   user: string;
   notes: string;
+  runningBalance: number;
+  isGroupOpening?: boolean;
+  openingBalance?: number;
 }
 
 export default function StockMovementLedgerReport() {
@@ -188,9 +194,11 @@ export default function StockMovementLedgerReport() {
                 <Table.Th>{translate("SKU", "SKU")}</Table.Th>
                 <Table.Th>{translate("Product", "المنتج")}</Table.Th>
                 <Table.Th>{translate("Warehouse", "المخزن")}</Table.Th>
-                <Table.Th style={{ textAlign: "right" }}>{translate("Quantity Change", "التغير بالكمية")}</Table.Th>
+                <Table.Th style={{ textAlign: "right" }}>{translate("Quantity In", "الوارد")}</Table.Th>
+                <Table.Th style={{ textAlign: "right" }}>{translate("Quantity Out", "الصادر")}</Table.Th>
+                <Table.Th style={{ textAlign: "right" }}>{translate("Running Balance", "الرصيد الجاري")}</Table.Th>
                 <Table.Th>{translate("Movement Type", "نوع الحركة")}</Table.Th>
-                <Table.Th>{translate("Reference ID", "المرجع")}</Table.Th>
+                <Table.Th>{translate("Source Document", "المستند المصدر")}</Table.Th>
                 <Table.Th>{translate("User", "المستخدم")}</Table.Th>
                 <Table.Th>{translate("Notes", "ملاحظات")}</Table.Th>
               </Table.Tr>
@@ -203,11 +211,22 @@ export default function StockMovementLedgerReport() {
                   <Table.Td>{row.sku}</Table.Td>
                   <Table.Td>{row.product}</Table.Td>
                   <Table.Td>{row.warehouse}</Table.Td>
-                  <Table.Td style={{ textAlign: "right" }} className={row.quantityChange < 0 ? "text-red-600" : "text-green-600"}>
-                    {row.quantityChange > 0 ? `+${row.quantityChange}` : row.quantityChange}
+                  <Table.Td style={{ textAlign: "right" }} className="text-green-600">
+                    {row.quantityIn > 0 ? `+${row.quantityIn}` : ""}
+                  </Table.Td>
+                  <Table.Td style={{ textAlign: "right" }} className="text-red-600">
+                    {row.quantityOut > 0 ? `-${row.quantityOut}` : ""}
+                  </Table.Td>
+                  <Table.Td style={{ textAlign: "right" }} className="font-semibold text-gray-800">
+                    {row.runningBalance}
+                    {row.isGroupOpening && (
+                      <div className="text-xs font-normal text-gray-400">
+                        {translate("Opening", "افتتاحي")}: {row.openingBalance}
+                      </div>
+                    )}
                   </Table.Td>
                   <Table.Td>{row.movementType}</Table.Td>
-                  <Table.Td>{row.referenceId}</Table.Td>
+                  <Table.Td>{row.sourceDocument || row.referenceId}</Table.Td>
                   <Table.Td>{row.user}</Table.Td>
                   <Table.Td>{row.notes}</Table.Td>
                 </Table.Tr>

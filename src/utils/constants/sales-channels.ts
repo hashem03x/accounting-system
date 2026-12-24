@@ -19,12 +19,18 @@ const salesChannels: LocalizedEntity<SalesChannel> = {
   walkInCustomer: { value: "walkInCustomer", label: { en: "Walk-in Customer", ar: "عميل زائر" } },
   other: { value: "other", label: { en: "Other", ar: "أخرى" } },
   unknown: { value: "unknown", label: { en: "Unknown / Not Recorded", ar: "غير معروف / غير مسجل" } },
+  // Auto-assigned, system-only - every order imported from Shopify. Not user-selectable (see
+  // salesChannelsArray), same reasoning as "unknown": a human manually creating an order didn't
+  // actually receive it via Shopify.
+  shopifyOrders: { value: "shopifyOrders", label: { en: "Shopify Orders", ar: "طلبات شوبيفاي" } },
 };
 
 export default salesChannels;
 
-// Every value a user may explicitly pick (excludes the system-only "unknown" fallback).
-export const salesChannelsArray = Object.values(salesChannels).filter((channel) => channel.value !== "unknown");
+// Every value a user may explicitly pick (excludes the system-only "unknown" and "shopifyOrders" values).
+export const salesChannelsArray = Object.values(salesChannels).filter(
+  (channel) => channel.value !== "unknown" && channel.value !== "shopifyOrders",
+);
 
 // Every value, including "unknown" - for display/filtering where historical orders may appear.
 export const allSalesChannelsArray = Object.values(salesChannels);
