@@ -7,7 +7,7 @@ export default function AdminAside({ width }: { width: string }) {
 
   return (
     <aside style={{ width }}>
-      <div style={{ width }} className="fixed z-10 flex h-screen flex-col overflow-y-auto border-x bg-white">
+      <div style={{ width }} className="hide-scrollbar fixed z-10 flex h-screen flex-col overflow-y-auto border-x bg-white">
         <header className="border-b p-4">
           <Logo title={translations.adminPanel} />
         </header>

@@ -7,7 +7,7 @@ export default function AdminButton({ Icon, label, onClick }: { Icon: IconType; 
       onClick={onClick}
     >
       <Icon size={23.75} />
-      <div style={{ fontWeight: 500, fontSize: "14px" }}>{label}</div>
+      <div className="text-sm font-medium">{label}</div>
     </button>
   );
 }

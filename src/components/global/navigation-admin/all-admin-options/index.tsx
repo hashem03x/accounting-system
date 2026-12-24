@@ -160,7 +160,7 @@ export default function AllAdminOptions({ closeDrawer }: { closeDrawer?: () => v
 
   return (
     <div className="flex h-full flex-col justify-between gap-2">
-      <nav className="flex flex-1 flex-col overflow-y-auto py-2">
+      <nav className="hide-scrollbar flex flex-1 flex-col overflow-y-auto py-2">
         <AdminNavLink link={dashboardLink} onClick={closeDrawer} />
 
         {groups.map((group) => (
