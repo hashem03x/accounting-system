@@ -15,6 +15,8 @@ import AdminLayoutBox from "@/components/ui/admin-layout-box";
 import paths from "@/utils/constants/paths";
 import { solidIcons } from "@/components/icons";
 import { formatDate } from "@/utils/helpers/date-formaters";
+import { SalesChannel } from "@/types/orders";
+import { allSalesChannelsArray, getSalesChannelLabel } from "@/utils/constants/sales-channels";
 
 const URL = "reports/profit-by-sales";
 const FILENAME = "profit-by-sales-report.xlsx";
@@ -27,6 +29,7 @@ interface ReportData {
     orderId: string;
     customerName: string;
     createdAt: string;
+    salesChannel: SalesChannel;
     totalSales: number;
     costOfSales: number;
     grossProfit: number;
@@ -46,11 +49,13 @@ export default function ProfitBySalesReport() {
   const endDateParam = searchParams.get("endDate");
   const warehouseParam = searchParams.get("warehouse");
   const onlineParam = searchParams.get("online");
+  const salesChannelParam = searchParams.get("salesChannel");
 
   const startDate = startDateParam ? new Date(startDateParam) : null;
   const endDate = endDateParam ? new Date(endDateParam) : null;
   const warehouse = warehouseParam || "";
   const online = onlineParam || "";
+  const salesChannel = salesChannelParam || "";
 
   const updateFilter = (key: string, value: string | null) => {
     if (!value) searchParams.delete(key);
@@ -72,6 +77,10 @@ export default function ProfitBySalesReport() {
     updateFilter("online", value);
   };
 
+  const setSalesChannel = (value: string | null) => {
+    updateFilter("salesChannel", value);
+  };
+
   const { privateRequest, loading, error, data, setData, setLoading, setError } = useDataHandler<ReportData>({
     initialData: { status: "", results: 0, data: [] },
     initialLoading: true,
@@ -84,7 +93,7 @@ export default function ProfitBySalesReport() {
     return data.data.filter((item) => matchesSearchTerm(search, [item.orderId, item.customerName]));
   }, [data, search]);
 
-  const hasActiveFilters = Boolean(search || startDate || endDate || warehouse || online);
+  const hasActiveFilters = Boolean(search || startDate || endDate || warehouse || online || salesChannel);
   const clearFilters = () => {
     setSearch("");
     setSearchParams(new URLSearchParams());
@@ -233,6 +242,19 @@ export default function ProfitBySalesReport() {
             ]}
             clearable
           />
+          <Select
+            label={translate("Sales Channel", "قناة البيع")}
+            value={salesChannel}
+            onChange={setSalesChannel}
+            data={[
+              { value: "", label: translate("All", "الكل") },
+              ...allSalesChannelsArray.map((channel) => ({
+                value: channel.value,
+                label: translate(channel.label.en, channel.label.ar),
+              })),
+            ]}
+            clearable
+          />
         </Group>
 
         {!loading && !error && (!data?.data || data.data.length === 0) && (
@@ -251,6 +273,7 @@ export default function ProfitBySalesReport() {
                   <Table.Th>{translate("Date", "التاريخ")}</Table.Th>
                   <Table.Th>{translate("Order ID", "رقم الطلب")}</Table.Th>
                   <Table.Th>{translate("Customer Name", "اسم العميل")}</Table.Th>
+                  <Table.Th>{translate("Sales Channel", "قناة البيع")}</Table.Th>
                   <Table.Th style={{ textAlign: 'right' }}>{translate("Total Sales", "إجمالي المبيعات")}</Table.Th>
                   <Table.Th style={{ textAlign: 'right' }}>{translate("Cost of Sales", "تكلفة المبيعات")}</Table.Th>
                   <Table.Th style={{ textAlign: 'right' }}>{translate("Gross Profit", "الربح الإجمالي")}</Table.Th>
@@ -267,6 +290,9 @@ export default function ProfitBySalesReport() {
                     </Table.Td>
                     <Table.Td>
                       {item.customerName}
+                    </Table.Td>
+                    <Table.Td>
+                      {getSalesChannelLabel(item.salesChannel, language)}
                     </Table.Td>
                     <Table.Td style={{ textAlign: 'right' }}>
                       {item.totalSales.toFixed(2)}
@@ -289,6 +315,7 @@ export default function ProfitBySalesReport() {
                 {/* Total Row */}
                 <Table.Tr className="font-semibold text-gray-800" style={{ backgroundColor: "#f3f4f6" }}>
                   <Table.Td>{translate("Total", "المجموع")}</Table.Td>
+                  <Table.Td></Table.Td>
                   <Table.Td></Table.Td>
                   <Table.Td></Table.Td>
                   <Table.Td style={{ textAlign: 'right' }}>
