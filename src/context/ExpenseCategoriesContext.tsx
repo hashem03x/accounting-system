@@ -2,7 +2,6 @@ import { createContext, ReactNode, useContext, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import useDataHandler from "@/hooks/useDataHandler";
 import handleRequest from "@/utils/helpers/handle-request";
-import apiRequest from "@/utils/helpers/api-request";
 import { ExpenseCategoryItem } from "@/types/expense";
 import { ContextProps } from "@/types/global";
 
@@ -20,14 +19,21 @@ export const ExpenseCategoriesContext = createContext<ContextProps<ExpenseCatego
 export default function ExpenseCategoriesProvider({ children }: { children: ReactNode }) {
   const { language } = useLanguage();
 
-  const { loading, setLoading, error, setError, data, setData } = useDataHandler<ExpenseCategoryItem[]>({
+  const { privateRequest, loading, setLoading, error, setError, data, setData } = useDataHandler<ExpenseCategoryItem[]>({
     initialData: [],
     initialLoading: true,
   });
 
+  // Unlike WarehousesContext (which can use the plain, unauthenticated apiRequest because
+  // GET /warehouses is deliberately public - mounted before authController.protect in that route
+  // file), every /expense-categories route requires authentication
+  // (router.use(authController.protect) is the first line in expenseCategoryRoute.js). This must
+  // go through privateRequest, which attaches the Authorization header - using the plain
+  // apiRequest here was a real bug (every request 401'd with "must login" regardless of being
+  // logged in, since no token was ever attached).
   function getExpenseCategories() {
     handleRequest(language, setLoading, setError, async () => {
-      const response = await apiRequest({ url: "expense-categories", language });
+      const response = await privateRequest({ url: "expense-categories", language });
       setData(response.data);
     });
   }
