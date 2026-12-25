@@ -41,6 +41,8 @@ export default function ReturnRecordRow({ returnRecord }: { returnRecord: Return
       <Table.Td className="font-bold text-gray-800">
         {returnRecord.returnedAmount.toFixed(2)} {translations.currency}
       </Table.Td>
+      {/* Reason */}
+      <Table.Td>{returnRecord.reason}</Table.Td>
     </Table.Tr>
   );
 }

@@ -6,7 +6,7 @@ import { SalesOrderItem } from "@/types/orders";
 import { PaymentMethod } from "@/types/payment";
 import handleRequest from "@/utils/helpers/handle-request";
 import { getColorLabel } from "@/utils/constants/colors";
-import { Button, NumberInput, Select } from "@mantine/core";
+import { Button, NumberInput, Select, Textarea } from "@mantine/core";
 import ErrorAlert from "@/components/ui/error-alert";
 import Modal from "@/components/ui/modal";
 import { useOrder } from "../../../../context";
@@ -22,6 +22,7 @@ export default function ReturnItemModal({ opened, close }: { opened: boolean; cl
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<string | number>("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const [reason, setReason] = useState("");
 
   const selectedItem: SalesOrderItem | null = order?.items.find((item) => item._id === selectedItemId) || null;
 
@@ -48,6 +49,7 @@ export default function ReturnItemModal({ opened, close }: { opened: boolean; cl
           variantId: selectedItem.variant._id,
           returnedQuantity: quantity,
           paymentMethod,
+          reason,
         },
       });
 
@@ -69,6 +71,7 @@ export default function ReturnItemModal({ opened, close }: { opened: boolean; cl
       setSelectedItemId(null);
       setQuantity("");
       setPaymentMethod(null);
+      setReason("");
     }, 250);
   }
 
@@ -120,13 +123,23 @@ export default function ReturnItemModal({ opened, close }: { opened: boolean; cl
             description={translate("Payment method used in case of refund", "طريقة الدفع المستخدمة في حالة الاسترجاع")}
             required
           />
+
+          <Textarea
+            value={reason}
+            onChange={(e) => setReason(e.currentTarget.value)}
+            label={translate("Return Reason", "سبب الإرجاع")}
+            placeholder={translate("Why is this item being returned?", "لماذا يتم إرجاع هذا العنصر؟")}
+            withAsterisk
+            autosize
+            minRows={2}
+          />
         </div>
 
         <div className="flex gap-2">
           <Button onClick={handleClose} variant="light" color="dark" fullWidth>
             {translations.cancel}
           </Button>
-          <Button type="submit" loading={loading} disabled={!selectedItem || !quantity || !paymentMethod} fullWidth>
+          <Button type="submit" loading={loading} disabled={!selectedItem || !quantity || !paymentMethod || !reason.trim()} fullWidth>
             {title}
           </Button>
         </div>

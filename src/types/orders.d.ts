@@ -106,6 +106,12 @@ export type SalesOrder = {
   shopifyCancelSyncError?: string;
   shopifyCancelSyncAttempts?: number;
 
+  // Same idea, but for pushing a RETURN out to Shopify as a refund. Reflects only the outcome of
+  // the most recent return-sync attempt (an order can be returned multiple times).
+  shopifyReturnSyncStatus?: "not_applicable" | "pending" | "synced" | "failed";
+  shopifyReturnSyncError?: string;
+  shopifyReturnSyncAttempts?: number;
+
   // For Website Orders
   shippingAddress?: Address;
   couponDiscount: number; // Persentage
@@ -132,6 +138,9 @@ export type SalesOrderItem = {
 
   // For Website Orders
   quantityToBeReturned: number;
+  // Captured when the customer requests the return - copied onto the ReturnRecord's own `reason`
+  // when an admin approves it.
+  returnReason?: string;
 };
 
 // =============================================================
@@ -141,6 +150,7 @@ export type ReturnRecord = {
   variantId: string;
   returnedQuantity: number;
   returnedAmount: number;
+  reason: string;
   notes?: string;
   createdAt: Date;
   updatedAt: Date;

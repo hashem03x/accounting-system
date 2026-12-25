@@ -4,7 +4,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import useDataHandler from "@/hooks/useDataHandler";
 import handleApiRequest from "@/utils/helpers/handle-request";
 import { SalesOrder, SalesOrderItem } from "@/types/orders";
-import { Alert, Button, NumberInput } from "@mantine/core";
+import { Alert, Button, NumberInput, Textarea } from "@mantine/core";
 import Modal from "@/components/ui/modal";
 import ErrorAlert from "@/components/ui/error-alert";
 import { solidIcons } from "@/components/icons";
@@ -24,6 +24,7 @@ export default function ReturningRequestModal({
   const { id } = useParams<{ id: string }>();
 
   const [quantity, setQuantity] = useState<string | number>("");
+  const [reason, setReason] = useState("");
   const [success, setSuccess] = useState(false);
   const [cancelling, setCancelling] = useState(false);
 
@@ -48,7 +49,7 @@ export default function ReturningRequestModal({
         language,
         method: "PUT",
         url: `sale-orders/online/${id}/cancel-items`,
-        data: { quantityToBeReturned: quantity, variantId: item.variant._id },
+        data: { quantityToBeReturned: quantity, variantId: item.variant._id, reason },
       });
 
       setOrder(res.data);
@@ -75,6 +76,7 @@ export default function ReturningRequestModal({
     close();
     setTimeout(() => {
       setQuantity("");
+      setReason("");
       setError("");
       setSuccess(false);
     }, 250);
@@ -131,11 +133,21 @@ export default function ReturningRequestModal({
             onChange={setQuantity}
           />
 
+          <Textarea
+            value={reason}
+            onChange={(e) => setReason(e.currentTarget.value)}
+            label={translate("Return Reason", "سبب الإرجاع")}
+            placeholder={translate("Why are you returning this item?", "لماذا تقوم بإرجاع هذا العنصر؟")}
+            withAsterisk
+            autosize
+            minRows={2}
+          />
+
           <div className="flex gap-2">
             <Button onClick={handleClose} variant="light" color="dark" fullWidth>
               {translations.cancel}
             </Button>
-            <Button type="submit" loading={loading} disabled={!quantity} fullWidth>
+            <Button type="submit" loading={loading} disabled={!quantity || !reason.trim()} fullWidth>
               {title}
             </Button>
           </div>

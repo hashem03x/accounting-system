@@ -4,7 +4,7 @@ import useWarehouseHelpers from "@/hooks/useWarehouseHelpers";
 import useDataHandler from "@/hooks/useDataHandler";
 import { PaymentMethod } from "@/types/payment";
 import handleRequest from "@/utils/helpers/handle-request";
-import { Alert, Button, Select } from "@mantine/core";
+import { Alert, Button, Select, Textarea } from "@mantine/core";
 import ErrorAlert from "@/components/ui/error-alert";
 import Modal from "@/components/ui/modal";
 import { useOrder } from "../../../../context";
@@ -19,6 +19,7 @@ export default function ReturnAllItemsModal({ opened, close }: { opened: boolean
   const { updateWarehouseBalanceById } = useWarehouseHelpers();
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
+  const [reason, setReason] = useState("");
 
   const { privateRequest, loading, setLoading, error, setError } = useDataHandler({ initialData: null });
 
@@ -34,6 +35,7 @@ export default function ReturnAllItemsModal({ opened, close }: { opened: boolean
           salesOrderId: order._id,
           warehouseId: order.warehouse || "67933fd03bf29b9f172eeab6", // Fallback to main warehouse if not set (in case of website orders)
           paymentMethod,
+          reason,
         },
       });
 
@@ -53,6 +55,7 @@ export default function ReturnAllItemsModal({ opened, close }: { opened: boolean
     setTimeout(() => {
       setError("");
       setPaymentMethod(null);
+      setReason("");
     }, 250);
   }
 
@@ -77,6 +80,16 @@ export default function ReturnAllItemsModal({ opened, close }: { opened: boolean
           />
         </div>
 
+        <Textarea
+          value={reason}
+          onChange={(e) => setReason(e.currentTarget.value)}
+          label={translate("Return Reason", "سبب الإرجاع")}
+          placeholder={translate("Why are these items being returned?", "لماذا يتم إرجاع هذه العناصر؟")}
+          withAsterisk
+          autosize
+          minRows={2}
+        />
+
         {loading && (
           <Alert radius="md" icon={<solidIcons.Spinner className="animate-spin" />} color="blue">
             {translate(
@@ -90,7 +103,7 @@ export default function ReturnAllItemsModal({ opened, close }: { opened: boolean
           <Button onClick={handleClose} variant="light" color="dark" fullWidth>
             {translations.cancel}
           </Button>
-          <Button type="submit" disabled={!paymentMethod || loading} fullWidth>
+          <Button type="submit" disabled={!paymentMethod || !reason.trim() || loading} fullWidth>
             {title}
           </Button>
         </div>

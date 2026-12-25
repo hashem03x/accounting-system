@@ -39,6 +39,10 @@ export default function CancelOrderModal({ opened, close }: { opened: boolean; c
           // warehouseId: order.warehouse,
           warehouseId: "67933fd03bf29b9f172eeab6", // As long this is a website order, use main warehouse 'Hiliopolis' for canceled orders
           paymentMethod,
+          // Return reason is now mandatory too - the cancellation reason already explains why
+          // this single combined "cancel and refund everything" action is happening, so reuse it
+          // rather than asking the admin to type the same thing twice.
+          reason,
         },
       });
 

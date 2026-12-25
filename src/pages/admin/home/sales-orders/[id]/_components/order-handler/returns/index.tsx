@@ -8,6 +8,7 @@ import ReturnItemModal from "./_components/return-item-modal";
 import ReturnRecordRow from "./_components/return-record-row";
 import ReturnedItemRow from "./_components/returned-item-row";
 import ReturnAllItemsModal from "./_components/return-all-items-modal";
+import ShopifyReturnSyncStatus from "./_components/shopify-return-sync-status";
 
 export default function Returns() {
   const { translate } = useLanguage();
@@ -41,6 +42,12 @@ export default function Returns() {
         ),
       }}
     >
+      {order.shopifyReturnSyncStatus && order.shopifyReturnSyncStatus !== "not_applicable" && (
+        <div className="mb-2">
+          <ShopifyReturnSyncStatus />
+        </div>
+      )}
+
       {returnRecords.length > 0 ? (
         <>
           {returnedItems.length > 0 && (
@@ -83,6 +90,7 @@ export default function Returns() {
                     <Table.Th>{translate("Size", "المقاس")}</Table.Th>
                     <Table.Th>{translate("Quantity Returned", "الكمية المرتجعة")}</Table.Th>
                     <Table.Th>{translate("Amount Returned", "المبلغ المرتجع")}</Table.Th>
+                    <Table.Th>{translate("Reason", "السبب")}</Table.Th>
                   </Table.Tr>
                 </Table.Thead>
                 <Table.Tbody>
