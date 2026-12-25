@@ -97,6 +97,14 @@ export type SalesOrder = {
   cancellationReason?: string;
   cancelledAt?: string;
   cancelledBy?: { _id: string; name: string };
+  statusBeforeCancellation?: OrderStatus;
+  originalAmountAtCancellation?: number;
+
+  // Tracks pushing a cancellation OUT to Shopify (not the reverse) - "not_applicable" for every
+  // non-Shopify order and the permanent value for those.
+  shopifyCancelSyncStatus?: "not_applicable" | "pending" | "synced" | "failed";
+  shopifyCancelSyncError?: string;
+  shopifyCancelSyncAttempts?: number;
 
   // For Website Orders
   shippingAddress?: Address;

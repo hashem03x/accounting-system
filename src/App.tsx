@@ -60,6 +60,8 @@ import AP_NewSalesOrder from "@/pages/admin/home/sales-orders/new";
 import AP_Customers from "@/pages/admin/home/customers";
 import AP_Customer from "@/pages/admin/home/customers/[id]";
 import AP_Expenses from "@/pages/admin/home/expenses";
+import AP_ExpenseCategories from "@/pages/admin/home/expenses/categories";
+import AP_PaymentMethods from "@/pages/admin/home/payment-methods";
 import AP_Warehouses from "@/pages/admin/home/warehouses";
 import AP_Transfers from "@/pages/admin/home/transfers";
 import AP_Transfer from "@/pages/admin/home/transfers/[id]";
@@ -341,6 +343,14 @@ export default function App() {
 
                     {/* Expenses (read) route is not protected by the ResourceGuard component */}
                     <Route path={paths.expenses} element={<AP_Expenses />} />
+
+                    <Route element={<ResourceGuard resource={resources.expenseCategories} action={actions.read} />}>
+                      <Route path={`${paths.expenses}/${paths.expenseCategories}`} element={<AP_ExpenseCategories />} />
+                    </Route>
+
+                    <Route element={<ResourceGuard resource={resources.paymentMethods} action={actions.read} />}>
+                      <Route path={paths.paymentMethods} element={<AP_PaymentMethods />} />
+                    </Route>
 
                     <Route element={<ResourceGuard resource={resources.warehouses} action={actions.read} />}>
                       <Route path={paths.warehouses} element={<AP_Warehouses />} />

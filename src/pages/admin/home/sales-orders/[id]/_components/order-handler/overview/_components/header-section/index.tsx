@@ -14,6 +14,7 @@ import { getSalesChannelLabel } from "@/utils/constants/sales-channels";
 import { useDisclosure } from "@mantine/hooks";
 import DeliveryModal from "./_components/delivery-modal";
 import SalesChannelModal from "./_components/sales-channel-modal";
+import ShopifyCancelSyncStatus from "./_components/shopify-cancel-sync-status";
 
 export default function HeaderSection() {
   const { translate, language, translations } = useLanguage();
@@ -115,6 +116,9 @@ export default function HeaderSection() {
               label={translate("Cancelled By", "تم الإلغاء بواسطة")}
               value={order.cancelledBy?.name || translate("Shopify", "شوبيفاي")}
             />
+            {order.shopifyCancelSyncStatus && order.shopifyCancelSyncStatus !== "not_applicable" && (
+              <ShopifyCancelSyncStatus />
+            )}
           </>
         )}
         <InfoItem

@@ -44,6 +44,20 @@ const resources: LocalizedEntity<Resource> = {
       ar: "النفقات",
     },
   },
+  expenseCategories: {
+    value: "expenseCategories",
+    label: {
+      en: "Expense Categories",
+      ar: "فئات النفقات",
+    },
+  },
+  paymentMethods: {
+    value: "paymentMethods",
+    label: {
+      en: "Payment Methods",
+      ar: "طرق الدفع",
+    },
+  },
   warehouses: {
     value: "warehouses",
     label: {

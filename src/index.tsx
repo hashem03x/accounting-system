@@ -18,6 +18,7 @@ import UserProvider from "@/context/UserContext.tsx";
 import MainCategoriesProvider from "@/context/MainCategoriesContext.tsx";
 import SubCategoriesProvider from "@/context/SubcategoriesContext.tsx";
 import WarehousesProvider from "@/context/WarehousesContext.tsx";
+import ExpenseCategoriesProvider from "@/context/ExpenseCategoriesContext.tsx";
 import GovernorateProvider from "@/context/GovernorateContext.tsx";
 import CartProvider from "@/context/CartContext.tsx";
 import AboutProvider from "@/context/AboutContext.tsx";
@@ -46,7 +47,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                       <AboutProvider>
                         <HeroProvider>
                           <WarehousesProvider>
-                            <App />
+                            <ExpenseCategoriesProvider>
+                              <App />
+                            </ExpenseCategoriesProvider>
                           </WarehousesProvider>
                         </HeroProvider>
                       </AboutProvider>

@@ -20,6 +20,8 @@ const paths = {
   purchaseOrders: "purchase-orders",
   salesOrders: "sales-orders",
   expenses: "expenses",
+  expenseCategories: "expense-categories",
+  paymentMethods: "payment-methods",
   warehouses: "warehouses",
   transfers: "transfers",
   reports: "reports",

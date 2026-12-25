@@ -17,7 +17,7 @@ import ErrorSection from "@/components/ui/sections/error";
 import EmptySection from "@/components/ui/sections/empty";
 import { solidIcons } from "@/components/icons";
 import type { Warehouse } from "@/types/warehouse";
-import { expenseCategoriesArray } from "@/utils/constants/expense-categories";
+import { useExpenseCategories } from "@/context/ExpenseCategoriesContext";
 
 const URL = "reports/expenses";
 const FILENAME = "expenses-report.xlsx";
@@ -62,6 +62,7 @@ export default function ExpensesReport() {
   const { language, translate, translations } = useLanguage();
   const { getWarehouseNameById } = useWarehouseHelpers();
   const { data: warehouses } = useWarehouses();
+  const { data: expenseCategories } = useExpenseCategories();
 
   const title = translate("Expenses Report", "تقرير المصروفات");
 
@@ -258,9 +259,9 @@ export default function ExpensesReport() {
             onChange={(value) => setCategory(value || "")}
             label={translate("Category", "الفئة")}
             placeholder={translate("Select Category", "اختر الفئة")}
-            data={expenseCategoriesArray.map((category) => ({
-              value: category.value,
-              label: translate(category.label.en, category.label.ar),
+            data={expenseCategories.map((cat) => ({
+              value: cat.name,
+              label: cat.name,
             }))}
           />
 

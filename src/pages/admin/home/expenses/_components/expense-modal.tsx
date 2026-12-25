@@ -6,7 +6,7 @@ import handleRequest from "@/utils/helpers/handle-request";
 import { PaymentMethod } from "@/types/payment";
 import { Expense, ExpenseCategory } from "@/types/expense";
 import { paymentMethodsArray } from "@/utils/constants/payment-methods";
-import { expenseCategoriesArray } from "@/utils/constants/expense-categories";
+import { useExpenseCategories } from "@/context/ExpenseCategoriesContext";
 import { Button, NumberInput, Select, Textarea } from "@mantine/core";
 import ErrorAlert from "@/components/ui/error-alert";
 import Modal from "@/components/ui/modal";
@@ -25,6 +25,8 @@ export default function ExpenseModal({
   const { language, translate, translations } = useLanguage();
 
   const { data: warehouses } = useWarehouses();
+  const { data: expenseCategories } = useExpenseCategories();
+  const activeExpenseCategories = expenseCategories.filter((cat) => cat.isActive);
   const { updateWarehouseBalanceById } = useWarehouseHelpers();
 
   const [warehouseId, setWarehouseId] = useState("");
@@ -101,9 +103,9 @@ export default function ExpenseModal({
           clearable
           value={expenseCategory}
           onChange={(value) => setExpenseCategory(value as ExpenseCategory | null)}
-          data={expenseCategoriesArray.map((cat) => ({
-            value: cat.value,
-            label: translate(cat.label.en, cat.label.ar),
+          data={activeExpenseCategories.map((cat) => ({
+            value: cat.name,
+            label: cat.name,
           }))}
           label={translate("Expense Category", "نوع النفقة")}
           placeholder={translate("Select expense category", "اختر نوع النفقة")}

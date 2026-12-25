@@ -2,7 +2,7 @@ import { Expense } from "@/types/expense";
 import { PaginatedData } from "@/types/global";
 import { useEffect, useState } from "react";
 import { useDisclosure } from "@mantine/hooks";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useLanguage } from "@/context/LanguageContext";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import useDataHandler from "@/hooks/useDataHandler";
@@ -97,16 +97,32 @@ export default function Expenses() {
   // ========== Handle Modals ==========
 
   const [modalOpened, { open: openModal, close: closeModal }] = useDisclosure(false);
+  const navigate = useNavigate();
+  const canIManageExpenseCategories = useHasPermission(resources.expenseCategories, actions.update);
 
   return (
     <AdminLayoutBox
       header={{
         backLink: `/${paths.admin}/${paths.home}`,
         title: translations.pages.expenses,
-        sideElements: canICreateExpenses && (
-          <Button onClick={openModal} variant="light" color="teal" leftSection={<solidIcons.Plus />}>
-            {translate("Add Expense", "إضافة نفقة")}
-          </Button>
+        sideElements: (
+          <div className="flex gap-2">
+            {canIManageExpenseCategories && (
+              <Button
+                onClick={() => navigate(`/${paths.admin}/${paths.home}/${paths.expenses}/${paths.expenseCategories}`)}
+                variant="light"
+                color="gray"
+                leftSection={<solidIcons.Tag />}
+              >
+                {translate("Manage Categories", "إدارة الفئات")}
+              </Button>
+            )}
+            {canICreateExpenses && (
+              <Button onClick={openModal} variant="light" color="teal" leftSection={<solidIcons.Plus />}>
+                {translate("Add Expense", "إضافة نفقة")}
+              </Button>
+            )}
+          </div>
         ),
       }}
     >
@@ -147,7 +163,7 @@ export default function Expenses() {
                   {paginatedExpenses.data.map((expense) => (
                     <Table.Tr key={expense._id} className="text-gray-600">
                       <Table.Td className="font-bold text-gray-800">
-                        {getExpenseCategoryLabel(expense.expenseCategory, language)}
+                        {getExpenseCategoryLabel(expense.expenseCategory)}
                       </Table.Td>
                       <Table.Td title={expense.description}>{trancateString(expense.description || "", 30)}</Table.Td>
                       <Table.Td>{getWarehouseNameById(expense.payment.warehouseId)}</Table.Td>

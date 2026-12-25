@@ -27,6 +27,7 @@ export interface LanguageContextProps {
       salesOrders: string;
       customers: string;
       expenses: string;
+      paymentMethods: string;
       warehouses: string;
       transfers: string;
       reports: string;

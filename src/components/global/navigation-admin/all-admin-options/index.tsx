@@ -41,6 +41,7 @@ export default function AllAdminOptions({ closeDrawer }: { closeDrawer?: () => v
   const canIReadPurchaseOrders = useHasPermission(resources.purchaseOrders, actions.read);
   const canIReadProducts = useHasPermission(resources.products, actions.read);
   const canIReadWarehouses = useHasPermission(resources.warehouses, actions.read);
+  const canIReadPaymentMethods = useHasPermission(resources.paymentMethods, actions.read);
   const canIReadTransfers = useHasPermission(resources.transfers, actions.read);
   const canIReadCategories = useHasPermission(resources.categories, actions.read);
   const canIReadCoupons = useHasPermission(resources.coupons, actions.read);
@@ -104,6 +105,7 @@ export default function AllAdminOptions({ closeDrawer }: { closeDrawer?: () => v
       Icon: outlineIcons.DollarSign,
       links: [
         ...(canIReadCash ? [{ to: `${paths.admin}/${paths.cash}`, label: translations.pages.cash }] : []),
+        ...(canIReadPaymentMethods ? [{ to: `${paths.admin}/${paths.home}/${paths.paymentMethods}`, label: translations.pages.paymentMethods }] : []),
         ...(canIReadCurrencies ? [{ to: `${paths.admin}/${paths.currencies}`, label: translations.pages.currencies }] : []),
         ...(canIReadTransactions ? [{ to: `${paths.admin}/${paths.transactions}`, label: translations.pages.transactions }] : []),
         { to: `${paths.admin}/${paths.home}/${paths.expenses}`, label: translations.pages.expenses },

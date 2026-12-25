@@ -31,6 +31,8 @@ export type Resource =
   | "salesOrders"
   | "customers"
   | "expenses"
+  | "expenseCategories"
+  | "paymentMethods"
   | "warehouses"
   | "transfers"
   | "categories"

@@ -1,14 +1,20 @@
-export type PaymentMethod =
-  | "cash"
-  | "paymob-online"
-  | "paymob-offline"
-  | "wallet"
-  | "band_transfer"
-  | "instapay"
-  | "fawry"
-  | "Banque Misr Deposit"
-  | "shopify-payments"
-  | "main-bank";
+// Widened to `string` - payment methods are now an open-ended, admin-manageable catalog
+// (see PaymentMethodEntity / the Payment Methods management page), not a fixed set of literals.
+// The specific string literals below still exist as real, system-protected values (several have
+// hardcoded business logic keyed on them server-side - see
+// backend/server/scripts/backfillPaymentMethods.js) - kept here as a reference, not an exhaustive type.
+export type PaymentMethod = string;
+
+export type PaymentMethodEntity = {
+  _id: string;
+  name: string;
+  value: string;
+  isSystem: boolean;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  createdBy?: { _id: string; name: string };
+};
 
 // export type CardPaymentMethod = "card";
 // export type WebsitePaymentMethod = Extract<PaymentMethod, "card" | "wallet">;

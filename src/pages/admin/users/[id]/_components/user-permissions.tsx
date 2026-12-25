@@ -143,6 +143,8 @@ const allPossiblePermissions: Record<Resource, Action[]> = {
   salesOrders: ["create", "read", "update"],
   customers: ["create", "read", "update"],
   expenses: ["create", "read", "update"],
+  expenseCategories: ["create", "read", "update", "delete"],
+  paymentMethods: ["create", "read", "update", "delete"],
   warehouses: ["create", "read", "update"],
   transfers: ["create", "read"],
   analytics: ["read"],

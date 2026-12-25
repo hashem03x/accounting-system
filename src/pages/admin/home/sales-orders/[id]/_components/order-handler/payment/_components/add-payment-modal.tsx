@@ -3,7 +3,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import useWarehouseHelpers from "@/hooks/useWarehouseHelpers";
 import useDataHandler from "@/hooks/useDataHandler";
 import handleRequest from "@/utils/helpers/handle-request";
-import { paymentMethodsArray } from "@/utils/constants/payment-methods";
+import useActivePaymentMethods from "@/hooks/useActivePaymentMethods";
 import { PaymentMethod } from "@/types/payment";
 import { Button, NumberInput, Select, Textarea } from "@mantine/core";
 import { solidIcons } from "@/components/icons";
@@ -17,6 +17,8 @@ export default function AddPaymentModal({ opened, close }: { opened: boolean; cl
   const { order, setOrder, setPayments } = useOrder();
 
   const { updateWarehouseBalanceById } = useWarehouseHelpers();
+
+  const { data: paymentMethods } = useActivePaymentMethods();
 
   const [amountPaid, setAmountPaid] = useState<string | number>("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod | null>(null);
@@ -102,9 +104,9 @@ export default function AddPaymentModal({ opened, close }: { opened: boolean; cl
             clearable
             value={paymentMethod}
             onChange={(value) => setPaymentMethod(value as PaymentMethod | null)}
-            data={paymentMethodsArray.map((method) => ({
+            data={paymentMethods.map((method) => ({
               value: method.value,
-              label: translate(method.label.en, method.label.ar),
+              label: method.name,
             }))}
             label={translate("Payment Method", "طريقة الدفع")}
             placeholder={translate("Select payment method", "اختر طريقة الدفع")}
