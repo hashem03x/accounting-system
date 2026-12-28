@@ -260,6 +260,10 @@ export default function CustomerInsightsChart({ height }: { height: string }) {
                 <p className="text-xs text-gray-600">{translate(language, "Cashier", "الكاشير")}</p>
                 <p className="text-lg font-bold">{data.customerMetrics.orderSources.cashier}</p>
               </div>
+              <div className="bg-gray-50 p-3 rounded-lg">
+                <p className="text-xs text-gray-600">{translate(language, "Shopify", "شوبيفاي")}</p>
+                <p className="text-lg font-bold">{data.customerMetrics.orderSources.shopify}</p>
+              </div>
             </div>
           </div>
         )}

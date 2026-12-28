@@ -91,6 +91,7 @@ export interface CustomerMetrics {
   orderSources?: {
     website: number;
     cashier: number;
+    shopify: number;
   };
 }
 
